@@ -1,13 +1,13 @@
 <template>
     <!-- 因为隐藏了边框，窗口默认无法拖动，故增加此配置 -->
-<div class="top-menu flex flex-between items-center"  style="">
-    <div class="icon-box" @click="openEditNote">
+<div class="top-menu flex  items-center" :class="showEdit?'flex-between':'flex-end'">
+    <div class="icon-box" @click="openEditNote" v-if="showEdit">
         <el-icon :size="iconSize">
             <Plus/>
         </el-icon>
     </div>
     <div class="flex flex-end items-center" >
-        <div class="icon-box" @click="openSetting">
+        <div class="icon-box" @click="openSetting" v-if="showSetting">
             <el-icon :size="iconSize">
                 <Setting/>
             </el-icon>
@@ -28,7 +28,15 @@ const props = defineProps({
     iconSize:{
         type:Number,
         default:22
-    }
+    },
+    showEdit:{
+        type:Boolean,
+        default:true
+    },
+    showSetting:{
+        type:Boolean,
+        default:true
+    },
 })
 //  打开创建笔记窗口
 const openEditNote = ()=>{

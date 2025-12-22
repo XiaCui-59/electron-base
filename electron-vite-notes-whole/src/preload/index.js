@@ -1,5 +1,5 @@
 import { contextBridge,ipcRenderer } from 'electron'
 contextBridge.exposeInMainWorld('noteApi',{
-    openEditNote:(options,targetRoute)=>ipcRenderer.send('open-new-window',options,targetRoute),
-    closeMainWindow:()=>ipcRenderer.send('close-window')
+    openNewWindow:(options,targetRoute)=>ipcRenderer.send('open-new-window',options,targetRoute),
+    closeWindow:(name)=>ipcRenderer.send('close-window',name)
 })
